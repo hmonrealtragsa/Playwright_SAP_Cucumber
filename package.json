@@ -1,0 +1,20 @@
+{
+  "name": "playwright-sap-cucumber",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Framework Playwright + Cucumber (Gherkin) para el login de SAP IAS / SuccessFactors",
+  "scripts": {
+    "test": "cucumber-js",
+    "test:login": "cucumber-js --tags @login",
+    "test:roles": "cucumber-js --tags @roles",
+    "test:report": "start reports\\cucumber.html"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^12.9.0",
+    "@playwright/test": "^1.55.0",
+    "@types/node": "^22.10.2",
+    "dotenv": "^16.4.5",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.7.2"
+  }
+}
