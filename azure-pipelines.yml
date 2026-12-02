@@ -1,0 +1,23 @@
+trigger: none
+
+pool:
+  name: TRGSA-GDC
+
+steps:
+  - checkout: self
+
+  - task: NodeTool@0
+    displayName: Instalar Node.js
+    inputs:
+      versionSpec: '20.x'
+
+  - script: npm ci
+    displayName: Instalar dependencias
+
+  - script: npx playwright install --with-deps chromium
+    displayName: Instalar navegador Playwright
+
+  - script: npx cucumber-js --tags "@CP-01"
+    displayName: Ejecutar CP-01 (crear absentismo con fechas invertidas)
+    env:
+      CONSOLA_API_KEY: $(CONSOLA_API_KEY)
