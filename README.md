@@ -12,7 +12,9 @@ features/support/world.ts            Estado compartido por escenario (page, logi
 features/support/hooks.ts            Navegador, contexto por escenario y captura en fallo
 src/pageobjects/LoginPage.ts         Page object de la pantalla de login y de la home
 src/config/env.ts                    Variables de entorno (.env)
-reports/cucumber.html                Informe HTML generado tras cada ejecución
+scripts/generate-report.mjs          Genera el informe HTML (multiple-cucumber-html-reporter)
+reports/json/cucumber-report.json    Resultados de Cucumber (entrada del informe)
+reports/html/index.html              Informe HTML generado
 ```
 
 ## Primeros pasos
@@ -29,7 +31,8 @@ npm test                                  # todos los escenarios
 npm run test:login                        # solo @login
 npm run test:roles                        # solo el Scenario Outline por rol
 npx cucumber-js --name "ROL_1"            # un rol concreto
-npm run test:report                       # abre el informe HTML (Windows)
+npm run report                            # genera reports/html/index.html desde el último JSON
+npm run test:report                       # genera el informe y lo abre (Windows)
 ```
 
 Para ver el navegador: `HEADLESS=false npx cucumber-js` (en PowerShell: `$env:HEADLESS="false"; npx cucumber-js`).

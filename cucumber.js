@@ -3,7 +3,7 @@ module.exports = {
     requireModule: ['ts-node/register'],
     require: ['features/support/**/*.ts', 'features/step_definitions/**/*.ts'],
     paths: ['features/**/*.feature'],
-    format: ['progress', 'html:reports/cucumber.html'],
+    format: ['@cucumber/pretty-formatter', 'json:reports/json/cucumber-report.json'],
     formatOptions: { snippetInterface: 'async-await' },
     publishQuiet: true,
   },

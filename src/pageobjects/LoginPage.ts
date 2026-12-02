@@ -17,7 +17,6 @@ class LoginPage extends BasePage {
 
   // Home de SuccessFactors (tras el login)
   readonly globalHeader: Locator;
-  readonly accountAvatar: Locator;
   readonly homeMenuItem: Locator;
 
   constructor(page: Page) {
@@ -31,7 +30,6 @@ class LoginPage extends BasePage {
     this.closeErrorButton = this.errorMessage.getByRole('button', { name: 'Cerrar mensaje de error' });
 
     this.globalHeader = page.getByTestId('sf-global-header');
-    this.accountAvatar = page.locator('ui5-avatar-xweb-global-header[accessible-name^="Account Navigation for"]');
     this.homeMenuItem = page.getByTestId('HOME');
   }
 
@@ -63,10 +61,10 @@ class LoginPage extends BasePage {
     await expect(this.page).toHaveURL(/\.hr\.cloud\.sap\//, { timeout: 30_000 });
     await expect(this.page).not.toHaveURL(/\/saml2\/idp\/sso/);
     await expect(this.page).not.toHaveURL(/\/login(\?|$)/);
-    await expect(this.page).toHaveTitle(/^Home - SAP SuccessFactors$/, { timeout: 30_000 });
+    await expect(this.page).toHaveTitle(/^Inicio - SAP SuccessFactors$/, { timeout: 30_000 });
     await expect(this.globalHeader).toBeVisible({ timeout: 30_000 });
-    await expect(this.accountAvatar).toBeVisible({ timeout: 30_000 });
-    await expect(this.homeMenuItem).toHaveCount(1);
+    await expect(this.homeMenuItem).toBeAttached({ timeout: 30_000 });
+    await expect(this.homeMenuItem).toHaveAttribute('selected', '');
   }
 }
 

@@ -7,13 +7,16 @@
     "test": "cucumber-js",
     "test:login": "cucumber-js --tags @login",
     "test:roles": "cucumber-js --tags @roles",
-    "test:report": "start reports\\cucumber.html"
+    "test:report": "node scripts/generate-report.mjs && start reports\\html\\index.html",
+    "report": "node scripts/generate-report.mjs"
   },
   "devDependencies": {
     "@cucumber/cucumber": "^12.9.0",
+    "@cucumber/pretty-formatter": "^4.3.0",
     "@playwright/test": "^1.55.0",
     "@types/node": "^22.10.2",
     "dotenv": "^16.4.5",
+    "multiple-cucumber-html-reporter": "^4.7.0",
     "ts-node": "^10.9.2",
     "typescript": "^5.7.2"
   }

@@ -8,6 +8,13 @@ export class CustomWorld extends World {
   page!: Page;
   loginPage!: LoginPage;
   rol = '';
+  /** Última respuesta de API (status y cuerpo) para las aserciones. */
+  apiStatus = 0;
+  apiBody = '';
+  /** Traza de la última llamada (petición + respuesta) para diagnosticar fallos. */
+  apiTrace = '';
+  /** idAbsentismo devuelto por la API en la última llamada que lo incluya. */
+  idAbsentismo?: string;
 
   constructor(options: IWorldOptions) {
     super(options);

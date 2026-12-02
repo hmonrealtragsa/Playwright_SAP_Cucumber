@@ -30,6 +30,10 @@ When('introduce su usuario con una contraseña incorrecta', async function (this
   await this.loginPage.login(SAP_USERNAME, 'ContraseñaIncorrecta-' + Date.now());
 });
 
+Then('User sees an error message indicating invalid credentials', async function (this: CustomWorld) {
+  await this.loginPage.expectLoginFailed();
+});
+
 Then('User Navigates to the SuccessFactors home page', async function (this: CustomWorld) {
   await this.loginPage.expectLoggedIn();
 });

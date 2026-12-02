@@ -11,3 +11,4 @@ export const SAP_BASE_URL = readEnv(
 );
 export const SAP_USERNAME = readEnv('SAP_USERNAME');
 export const SAP_PASSWORD = readEnv('SAP_PASSWORD');
+export const CONSOLA_API_KEY = readEnv('CONSOLA_API_KEY');

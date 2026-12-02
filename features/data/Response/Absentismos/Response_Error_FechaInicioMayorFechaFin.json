@@ -1,0 +1,7 @@
+{
+  "error": {
+    "tipo": "InvalidPropertyValueException",
+    "mensaje": "El absentismo no puede tener la fecha de fin anterior a la de inicio.",
+    "severidad": "ERROR"
+  }
+}
